@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamá Cool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Oswald:wght@300&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+/* Plan: Lima 1985 en película de 35 mm. Fondo de neblina verdeazulada con fuga de luz roja y amarilla,
+   paneles translúcidos tipo diapositiva, grano visible. Lo memorable: el título con registro
+   desplazado y la tira de película con los 6 capítulos. Todo alineado a la izquierda. */
+:root {
+  --noche: #17262B;
+  --tinta: #1B1512;
+  --amarillo: #F2B632;
+  --rojo: #D2402B;
+  --cielo: #86AEA9;
+  --papel: #EFE2C6;
+  --naranja-zorro: #F26A1B;
+  --vidrio: rgba(239, 226, 198, 0.08);
+  --vidrio-borde: rgba(239, 226, 198, 0.22);
+  --suave: rgba(239, 226, 198, 0.72);
+  --display: 'Shrikhand', Georgia, 'Times New Roman', serif;
+  --texto: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; background: var(--tinta); }
+
+body {
+  margin: 0;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #1F3A40 0%, var(--noche) 38%, var(--tinta) 100%);
+  color: var(--papel);
+  font: 400 1.0625rem/1.55 var(--texto);
+}
+
+/* viñeta y grano de película */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 41; pointer-events: none;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.fuga {
+  position: absolute; top: 0; left: 0; right: 0; height: 100vh; min-height: 640px;
+  z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 50% at 96% 2%, rgba(210, 64, 43, 0.6), transparent 70%),
+    radial-gradient(40% 40% at 100% 28%, rgba(242, 182, 50, 0.38), transparent 72%),
+    radial-gradient(50% 45% at 0% 100%, rgba(134, 174, 169, 0.25), transparent 70%);
+  animation: deriva 16s ease-in-out infinite alternate;
+}
+@keyframes deriva {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3%, 2%, 0) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fuga { animation: none; }
+}
+
+.pagina {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 1120px; margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 40px);
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+/* impresión de borde de película */
+.borde {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding-top: 18px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--amarillo); opacity: 0.88;
+}
+.borde .centro { display: none; }
+@media (min-width: 640px) { .borde .centro { display: inline; } }
+
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h3 { font-family: var(--texto); font-weight: 700; font-size: 1.1rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* portada */
+.portada {
+  display: grid; gap: 40px;
+  padding-block: clamp(32px, 6vw, 72px) clamp(32px, 5vw, 64px);
+}
+@media (min-width: 860px) {
+  .portada { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+}
+h1 {
+  font-size: clamp(3.8rem, 12vw, 8.6rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  width: fit-content;
+  color: #F2B632;
+  background: linear-gradient(180deg, #FFF3C4 0%, #F6D26B 38%, #D9981E 58%, #FBE08A 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(-3px 0 0 rgba(134, 174, 169, 0.55)) drop-shadow(4px 3px 0 var(--rojo));
+}
+.logline {
+  margin-top: 28px; max-width: 30ch;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.28; font-weight: 500;
+}
+.datos {
+  margin: 36px 0 0; padding: 0;
+  display: grid; gap: 18px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) { .datos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.datos div { border-left: 2px solid var(--amarillo); padding-left: 12px; }
+.datos dt { font-size: 0.85rem; color: var(--suave); }
+.datos dd { margin: 2px 0 0; font-weight: 600; line-height: 1.3; }
+
+/* televisor */
+.tv {
+  width: min(100%, 320px);
+  justify-self: start;
+  padding: 16px 16px 14px;
+  border-radius: 22px;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 860px) { .tv { justify-self: end; } }
+.pantalla {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: 16px / 14px;
+  background: linear-gradient(150deg, #8a5430 0%, #3d4a47 55%, #1d2e32 100%);
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65);
+}
+.pantalla::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
+}
+.pantalla .etq { position: absolute; top: 10px; left: 12px; }
+.cinta {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 14%;
+  padding: 7px 12px;
+  background: var(--rojo); color: var(--papel);
+  border-top: 3px solid var(--amarillo);
+  font-weight: 700; font-size: 0.82rem; line-height: 1.25;
+}
+.mandos { display: flex; justify-content: space-between; align-items: center; padding: 12px 6px 0; }
+.rejilla { width: 56px; height: 12px; background: repeating-linear-gradient(90deg, rgba(239, 226, 198, 0.35) 0 2px, transparent 2px 6px); }
+.perillas { display: flex; gap: 10px; }
+.perillas i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(239, 226, 198, 0.5); }
+
+/* fotos: formato original, pequeñas */
+.foto {
+  position: relative; display: block;
+  width: 100%; max-width: 220px;
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  border: 1px solid var(--vidrio-borde);
+  background: var(--g, linear-gradient(135deg, #7a4a2c, #2c3d3f));
+  overflow: hidden;
+}
+.foto img { display: block; width: 100%; height: auto; }
+.etq {
+  font-size: 0.78rem; font-weight: 500; color: var(--papel); opacity: 0.8;
+  background: rgba(23, 38, 43, 0.5); padding: 2px 7px; border-radius: 3px;
+}
+.foto .etq { position: absolute; left: 8px; bottom: 8px; }
+
+.seccion { padding-block: clamp(28px, 5vw, 60px); }
+.seccion > h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.05; }
+
+.vidrio {
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 8px;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* historia */
+.paneles { display: grid; gap: 20px; margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.panel { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel p { color: var(--suave); max-width: 34ch; }
+
+/* capítulos */
+.cabeza-tira { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.total { margin-top: 10px; color: var(--suave); }
+.nav-tira { display: flex; gap: 10px; }
+.nav-tira[hidden] { display: none; }
+.nav-tira button {
+  font: 600 0.95rem var(--texto); color: var(--papel);
+  background: var(--vidrio); border: 1px solid var(--vidrio-borde); border-radius: 6px;
+  padding: 9px 16px; cursor: pointer;
+}
+.nav-tira button:hover { background: rgba(239, 226, 198, 0.16); }
+:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
+
+.tira {
+  margin-top: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 182, 50, 0.38);
+  background: linear-gradient(180deg, rgba(242, 182, 50, 0.2), rgba(210, 64, 43, 0.14));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+.perf {
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='20'%3E%3Crect x='10' y='6' width='14' height='8' rx='2.5' fill='rgb(23,38,43)'/%3E%3C/svg%3E") repeat-x;
+  background-size: 34px 20px;
+}
+.tira-scroll {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(176px, 1fr);
+  gap: 12px; padding: 8px 14px 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.cuadro { min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; }
+.num {
+  display: flex; justify-content: space-between;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--amarillo);
+}
+.cuadro .foto { max-width: 100%; }
+.cuadro h3 { font-size: 1rem; }
+.cuadro .min { font-size: 0.85rem; color: var(--suave); }
+.cuadro .sin { font-size: 0.9rem; color: var(--suave); font-style: italic; }
+
+/* look */
+.look { display: grid; gap: 28px; margin-top: 28px; }
+@media (min-width: 860px) { .look { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
+.look p { max-width: 46ch; }
+.muestras { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.muestra { width: 96px; font-size: 0.82rem; color: var(--suave); line-height: 1.3; }
+.muestra i { display: block; height: 52px; border-radius: 4px; border: 1px solid var(--vidrio-borde); margin-bottom: 6px; }
+.refs { display: flex; flex-wrap: wrap; gap: 16px; align-content: start; }
+.refs .foto { max-width: 200px; }
+
+/* cierre */
+.cierre {
+  display: flex; align-items: center; gap: 24px;
+  margin-top: clamp(20px, 4vw, 40px);
+  padding-block: 28px 56px;
+  border-top: 1px solid var(--vidrio-borde);
+}
+.zlogo { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
+.zlogo img { display: block; width: 40px; height: auto; }
+.zlogo span {
+  font-family: 'Oswald', 'Libre Franklin', sans-serif; font-weight: 300;
+  font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--naranja-zorro); white-space: nowrap; padding-left: 0.32em;
+}
+.cierre p { font-size: 0.95rem; color: var(--suave); line-height: 1.4; }
+.cierre p:first-child { color: var(--papel); font-weight: 600; }
+.cierre b { font-weight: 600; color: var(--naranja-zorro); }
+
+/* el show: focos, telones, luces de marquesina, chispas y cinta dorada */
+.focos { position: absolute; top: 0; left: 0; right: 0; height: 90vh; z-index: 0; pointer-events: none; overflow: hidden; }
+.foco {
+  position: absolute; top: -10px; width: 34vw; max-width: 460px; height: 90vh;
+  transform-origin: 50% 0;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(4px); mix-blend-mode: screen;
+  animation: barrido 9s ease-in-out infinite alternate;
+}
+.foco.a { left: 10%; --r: -9deg; background: linear-gradient(180deg, rgba(255, 228, 150, 0.32), rgba(255, 228, 150, 0) 85%); }
+.foco.b { right: 6%; --r: 9deg; animation-delay: -4s; background: linear-gradient(180deg, rgba(190, 225, 230, 0.24), rgba(190, 225, 230, 0) 85%); }
+@keyframes barrido { from { transform: rotate(var(--r)); } to { transform: rotate(calc(var(--r) * -0.6)); } }
+
+.telon {
+  display: none; position: fixed; top: 0; bottom: 0; z-index: 0; pointer-events: none;
+  width: clamp(40px, 5.2vw, 84px); opacity: 0.55;
+  background: repeating-linear-gradient(90deg, #7d1f1a 0 9px, #a8322b 9px 17px, #5b1311 17px 26px);
+}
+.telon.izq { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent); mask-image: linear-gradient(90deg, #000 50%, transparent); }
+.telon.der { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 50%, transparent); mask-image: linear-gradient(270deg, #000 50%, transparent); }
+@media (min-width: 1180px) { .telon { display: block; } }
+
+.portada { position: relative; }
+.chispa {
+  position: absolute; width: var(--s); aspect-ratio: 1; pointer-events: none;
+  background: #FFF6D2;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: titilar 2.8s ease-in-out infinite; animation-delay: var(--d);
+}
+@keyframes titilar { 0%, 100% { transform: scale(0.4); opacity: 0.35; } 50% { transform: scale(1); opacity: 1; } }
+
+.tv { position: relative; }
+.luces {
+  --bulbo: radial-gradient(circle at center, #FFF6D2 0 2px, #F2B632 3px 4.2px, rgba(242, 182, 50, 0.3) 5px, transparent 6.5px);
+  position: absolute; inset: -14px; border-radius: 34px; pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(242, 182, 50, 0.8));
+}
+.luces::before, .luces::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background-image: var(--bulbo), var(--bulbo), var(--bulbo), var(--bulbo);
+  background-size: 22px 10px, 22px 10px, 10px 22px, 10px 22px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  animation: parpadeo 1.4s steps(1) infinite;
+}
+.luces::after { background-position: 11px 0, 11px 100%, 0 11px, 100% 11px; animation-delay: -0.7s; }
+@keyframes parpadeo { 0% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.envivo {
+  position: absolute; z-index: 2; top: 10px; right: 12px;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--rojo); color: var(--papel);
+  padding: 2px 9px; border-radius: 3px; font-weight: 700; font-size: 0.75rem;
+}
+.envivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--papel); }
+
+.panel { position: relative; overflow: hidden; }
+.ganadora {
+  border-color: rgba(242, 182, 50, 0.65);
+  box-shadow: 0 0 34px rgba(242, 182, 50, 0.22), inset 0 0 40px rgba(242, 182, 50, 0.08);
+}
+.lazo {
+  position: absolute; z-index: 2; top: 22px; right: -46px; width: 160px;
+  transform: rotate(38deg); text-align: center;
+  background: linear-gradient(180deg, #FBE7A1, #F2B632 55%, #B87A16);
+  color: var(--tinta); font-weight: 700; font-size: 0.78rem; padding: 4px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foco, .chispa, .luces::before, .luces::after { animation: none; }
+  .chispa { opacity: 0.8; transform: none; }
+}
+
+/* reproductor de la canción */
+.reproductor { display: flex; align-items: center; gap: 20px; padding: 22px; margin-top: 28px; max-width: 640px; }
+.play {
+  width: 64px; height: 64px; flex: none; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #FBE7A1, #F2B632 55%, #B87A16);
+  box-shadow: 0 0 24px rgba(242, 182, 50, 0.4);
+}
+.play span { width: 0; height: 0; margin-left: 5px; border-left: 18px solid var(--tinta); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.play.sonando span { width: 16px; height: 20px; margin: 0; border: 0; background: linear-gradient(90deg, var(--tinta) 0 35%, transparent 35% 65%, var(--tinta) 65%); }
+.pista-audio { flex: 1; min-width: 0; }
+.pista-audio .sub { color: var(--suave); font-size: 0.92rem; }
+.pista-audio input[type="range"] { width: 100%; margin: 12px 0 2px; accent-color: var(--amarillo); }
+.tiempos { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+.aviso { margin-top: 8px; font-size: 0.88rem; color: var(--amarillo); }
+
+/* presupuesto y acuerdo */
+.acciones { display: flex; flex-wrap: wrap; gap: 14px; }
+.boton {
+  font: 700 1.05rem var(--texto); color: var(--papel); cursor: pointer;
+  padding: 16px 38px; border-radius: 6px;
+  background: var(--vidrio); border: 1px solid rgba(242, 182, 50, 0.65);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.boton:hover { background: rgba(242, 182, 50, 0.16); }
+.boton[aria-expanded="true"] {
+  color: var(--tinta); border-color: transparent;
+  background: linear-gradient(180deg, #FBE7A1, #F2B632 55%, #B87A16);
+  box-shadow: 0 0 24px rgba(242, 182, 50, 0.35);
+}
+.detalle { margin-top: 20px; padding: 24px; max-width: 640px; }
+.detalle[hidden] { display: none; }
+.detalle p { color: var(--suave); margin-top: 8px; }
+
+/* universo y fichas */
+.fecha { margin-top: 10px; color: var(--amarillo); font-weight: 600; }
+.texto { margin-top: 20px; max-width: 70ch; display: flex; flex-direction: column; gap: 1em; line-height: 1.65; }
+.fichas { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ficha { padding: 18px 20px; }
+.ficha h4 { margin: 0; font-size: 1.05rem; display: flex; gap: 10px; align-items: baseline; }
+.ficha .rol { font-size: 0.85rem; font-weight: 400; color: var(--amarillo); }
+.ficha p { margin: 8px 0 0; font-size: 0.93rem; line-height: 1.55; color: var(--suave); }
+.sub { margin-top: 48px; font-size: 1.3rem; }
+.mini { margin-top: 20px; color: var(--amarillo); font-weight: 600; }
+.sub + .mini { margin-top: 12px; }
+.texto p, .ficha p, .relaciones li, .panel p, .look p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.relaciones { list-style: none; margin-top: 20px; padding: 18px 22px; display: grid; gap: 8px; }
+.personaje figcaption span + span { font-size: 0.82rem; }
+
+.poster { justify-self: center; width: min(100%, 360px); }
+.poster img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+.vista.planta { width: min(100%, 520px); margin-top: 28px; }
+
+.video { margin: 28px 0 0; width: min(100%, 560px); }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; }
+.video figcaption { margin-top: 8px; font-size: 0.88rem; color: var(--suave); }
+
+/* fotos: movimiento y ampliación */
+img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change: transform; }
+.visor { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(10, 16, 18, 0.92); cursor: zoom-out; padding: 3vmin; }
+.visor.abierto { display: flex; }
+.visor img { max-width: 94vw; max-height: 94vh; width: auto; height: auto; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { img[data-full] { transition: none; } }
+
+.vista.tablero { width: min(100%, 900px); }
+
+.paso { display: grid; gap: 22px 32px; margin-top: 36px; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.paso .vista { width: 100%; margin: 0; }
+.paso.ancho { grid-template-columns: 1fr; }
+.paso.ancho .explica { max-width: 70ch; }
+.explica h3 { font-size: 1.3rem; }
+.explica p { margin-top: 10px; line-height: 1.6; text-align: justify; hyphens: auto; font-size: 0.95rem; }
+@media (max-width: 760px) { .paso { grid-template-columns: 1fr; } }
+
+.paso .figs { display: flex; gap: 12px; align-items: stretch; min-width: 0; }
+.paso .figs .vista { width: auto; margin: 0; min-width: 0; }
+.paso .figs .vista:only-child { width: 100%; max-width: 560px; }
+.paso .figs .vista img { height: 100%; width: auto; max-width: 100%; }
+.paso .figs .vista:only-child img { width: 100%; height: auto; }
+.paso.solo { grid-template-columns: 1fr; }
+
+.graf { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: end; gap: 20px; width: 100%; max-width: 560px; }
+.dato { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; white-space: nowrap; }
+.dato b, .dato .cuadro { font-family: var(--display); font-style: normal; font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1; color: var(--amarillo); }
+.dato .cuadro { display: grid; place-items: center; width: 112px; aspect-ratio: 4 / 3; font-size: 1.5rem; border: 3px solid var(--amarillo); border-radius: 3px; }
+.dato span { font-size: 0.88rem; color: var(--suave); }
+@media (max-width: 520px) { .graf { grid-template-columns: repeat(2, auto); } }
+
+.nota { margin-top: 24px; padding-block: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.nota button { font: inherit; font-size: 0.9rem; color: var(--suave); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.nota button:hover, .nota button:focus-visible { color: var(--papel); }
+.nota-texto { max-width: 62ch; font-size: 0.88rem; line-height: 1.6; color: var(--suave); }
+.nota-texto h3 { font-size: 0.95rem; margin-bottom: 10px; color: var(--papel); }
+.nota-texto p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+.nota-texto[hidden] { display: none; }
+
+/* casa familiar */
+.vistas { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 28px; align-items: flex-start; }
+.vista { margin: 0; width: min(100%, 340px); }
+.vista img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.vista figcaption { margin-top: 8px; font-size: 0.88rem; color: var(--suave); }
+.vistas.chicas .vista { width: min(100%, 220px); }
+
+/* elenco: la familia Arriaga */
+.personaje { width: 150px; }
+.personaje .fig { height: 360px; display: flex; align-items: flex-end; justify-content: center; }
+.personaje .fig img { width: auto; max-width: none; height: calc(100% * var(--k, 1)); }
+.texto p { font-size: 0.92rem; }
+.ficha p { font-size: 0.85rem; }
+
+.elenco { display: flex; flex-wrap: wrap; gap: 32px 20px; margin-top: 32px; }
+.personaje { width: 150px; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.personaje .fig { position: relative; width: 100%; }
+.personaje .fig::after {
+  content: ""; position: absolute; left: -12%; bottom: -8px; width: 124%; height: 24px;
+  background: radial-gradient(ellipse at center, rgba(239, 226, 198, 0.24), transparent 70%);
+}
+.personaje img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.personaje figcaption { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.3; }
+.personaje figcaption b { font-size: 1.02rem; }
+.personaje figcaption span { font-size: 0.88rem; color: var(--suave); }
+.personaje.principal .fig::after { background: radial-gradient(ellipse at center, rgba(242, 182, 50, 0.6), transparent 70%); }
+.personaje.principal img { filter: drop-shadow(0 0 16px rgba(242, 182, 50, 0.4)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.personaje.principal figcaption span.protagonista { color: var(--amarillo); font-weight: 600; }
+
+/* confeti de concurso, detrás del contenido */
+#confeti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="fuga" aria-hidden="true"></div>
+<div class="focos" aria-hidden="true"><div class="foco a"></div><div class="foco b"></div></div>
+<div class="telon izq" aria-hidden="true"></div>
+<div class="telon der" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<div class="pagina">
+  <header class="portada">
+    <span class="chispa" style="--s: 22px; --d: 0s; top: 4%; left: 46%" aria-hidden="true"></span>
+    <span class="chispa" style="--s: 14px; --d: -1s; top: 40%; left: 1%" aria-hidden="true"></span>
+    <span class="chispa" style="--s: 18px; --d: -1.8s; top: 74%; left: 40%" aria-hidden="true"></span>
+    <span class="chispa" style="--s: 26px; --d: -0.6s; top: 2%; right: 4%" aria-hidden="true"></span>
+    <span class="chispa" style="--s: 16px; --d: -2.2s; top: 62%; right: 0" aria-hidden="true"></span>
+    <div>
+      <h1>Mamá Cool</h1>
+      <p class="logline">La televisión busca a la mamá más cool del Perú. Sonia es la menos indicada, y gana.</p>
+      <dl class="datos">
+        <div><dt>Época</dt><dd>Lima, 1985</dd></div>
+        <div><dt>Formato</dt><dd>6 capítulos de 3 minutos, 4:3</dd></div>
+        <div><dt>Producción</dt><dd>Serie hecha con IA</dd></div>
+      </dl>
+    </div>
+
+    <div class="poster"><img src="assets/poster.webp" data-full="assets/full/poster.webp" alt="Afiche de Mamá Cool, Perú 1985" width="800" height="1200"></div>
+  </header>
+
+
+  <main>
+    <section class="seccion" aria-labelledby="universo">
+      <h2 id="universo">Contexto histórico y universo</h2>
+      <p class="fecha">Lima, Perú. Domingo 23 de junio de 1985.</p>
+      <div class="texto">
+        <p>La historia de Mamá Cool comienza en el Perú de mediados de los años ochenta, un país atravesado por una profunda crisis económica, la violencia terrorista, la incertidumbre política, los apagones y las dificultades de la vida cotidiana. En las calles se respira preocupación, los recursos escasean y muchas familias deben aprender a convivir con una realidad que parece volverse cada día más complicada. Sin embargo, incluso en medio de ese contexto, la vida continúa. Las familias se reúnen, los niños juegan, la televisión ocupa un lugar central en los hogares, la música forma parte de la vida cotidiana y el fútbol sigue siendo una de las grandes pasiones capaces de unir a todo un país.</p>
+        <p>El domingo 23 de junio de 1985 es un día especialmente importante para la familia protagonista. Ese día Mateo cumple doce años y, al mismo tiempo, el Perú se enfrenta a Argentina en un partido de fútbol que queda grabado en la memoria colectiva. La selección peruana consigue una victoria por 1-0 gracias al gol de Juan Carlos Oblitas, un resultado que provoca una enorme alegría en un país acostumbrado a las malas noticias. Durante esos minutos, el fútbol se convierte en una celebración colectiva, en una pequeña pausa frente a los problemas, en una razón para gritar, abrazarse y sentir que todavía es posible ganar.</p>
+        <p>El partido y el cumpleaños de Mateo no son acontecimientos separados, sino dos elementos que forman parte de un mismo día y de una misma experiencia familiar. Mientras la televisión transmite el encuentro, la casa se llena de movimiento. Los adultos siguen el partido, los niños corren de un lado a otro, los primos juegan, las hermanas de Mateo comparten el espacio familiar y Sonia, su madre, se ocupa de preparar el cumpleaños. La celebración transcurre alrededor de la televisión, entre la expectativa por el resultado del partido y la ilusión de un niño que cumple doce años.</p>
+        <p>La serie se desarrolla dentro de ese universo cotidiano de una familia de clase media limeña. Un universo donde los problemas del país están presentes, aunque no siempre se hablen directamente; donde la crisis puede aparecer en una conversación, en una preocupación económica, en la falta de luz o en las dificultades para conseguir determinadas cosas, pero donde también existe espacio para el humor, las discusiones familiares, los sueños, las pequeñas aventuras y las celebraciones. La historia no pretende convertir la época únicamente en un escenario de tragedia, sino mostrar cómo era vivir en ella, cómo las personas se relacionaban, qué las preocupaba, qué las hacía reír y qué les permitía seguir adelante.</p>
+        <p>En este mundo, la televisión es una ventana hacia otra realidad. Los programas, los comerciales, la música, los artistas populares y los concursos forman parte de la imaginación de la gente y de sus conversaciones. Durante el descanso del partido, un comercial protagonizado por Ricky y Carola anuncia un concurso nacional que busca encontrar a la mamá más cool del Perú. La propuesta invita a las madres a participar en un casting y superar diferentes pruebas, en una competencia colorida, divertida y aparentemente muy alejada de las preocupaciones de la vida cotidiana.</p>
+        <p>El anuncio despierta la curiosidad de la familia y se convierte en el detonante de la historia. Sonia, una mujer de treinta y nueve años, madre y ama de casa, vive dedicada a su familia. Es una buena madre, pero también una mujer con sensibilidad artística, inquietudes, sueños y un mundo interior que no siempre encuentra espacio para expresarse. En su vida cotidiana parece ocupar un lugar discreto, casi invisible, y muchas veces es percibida por los demás como una mujer sencilla, poco llamativa, una especie de ratón gris que difícilmente podría convertirse en protagonista de algo extraordinario.</p>
+        <p>Cuando la familia escucha hablar del concurso, nadie imagina realmente que Sonia pueda participar. Las bromas y los comentarios espontáneos de quienes la rodean terminan señalándola como alguien que no encaja en la idea de una mamá cool. Aunque las palabras no necesariamente nacen de la intención de hacerle daño, dejan al descubierto la manera en que la propia familia la ve y, quizás, la manera en que ella ha aprendido a verse a sí misma.</p>
+        <p>Mateo, en cambio, no tiene ninguna duda. Para él, su madre es capaz de cualquier cosa. En medio de las risas y las bromas de los demás, es el único que cree verdaderamente en ella. Su frase, «Mamá, tú puedes», se convierte en el primer gesto de confianza que impulsa a Sonia a mirar la posibilidad de hacer algo diferente con su vida.</p>
+        <p>Pero el Perú de 1985 también está presente en la intimidad de los hogares de una manera muy concreta. Cuando cae la noche, los apagones pueden interrumpir cualquier momento. La falta de electricidad forma parte de la rutina y obliga a las familias a improvisar. Así, el cumpleaños de Mateo termina con la luz apagada, una vela encendida sobre la torta y todos reunidos cantándole en la oscuridad. Lejos de arruinar la celebración, el apagón transforma el momento en una escena íntima, familiar y profundamente humana.</p>
+        <p>Mamá Cool nace de ese contraste: un país que atraviesa tiempos difíciles, pero que todavía encuentra motivos para celebrar; una familia que vive sus problemas, sus contradicciones y sus pequeñas alegrías; un niño que sueña con ser futbolista y que, sin saberlo, empieza a cambiar la vida de su madre; y una mujer que, en medio de una realidad que parece haber definido su lugar en el mundo, descubre que quizás todavía puede ser mucho más de lo que todos creen.</p>
+        <p>La serie observa el Perú de 1985 a través de la vida cotidiana, la familia, la televisión, el fútbol, la música, la cultura popular, los apagones y los sueños. Un mundo reconocible, lleno de humor, emoción, nostalgia y humanidad, en el que las grandes transformaciones pueden comenzar con algo tan pequeño como una frase pronunciada por un niño durante el cumpleaños de su madre, o una madre que, por primera vez, empieza a creer que ella también puede.</p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="familia">
+      <h2 id="familia">La familia Arriaga</h2>
+      <div class="elenco">
+        <figure class="personaje principal">
+          <div class="fig"><img style="--k:0.93" src="assets/personajes/sonia.webp" data-full="assets/full/sonia.webp" alt="Sonia, la madre" width="480" height="1152"></div>
+          <figcaption><b>Sonia</b><span>La madre</span><span>39 años</span><span class="protagonista">Protagonista</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:1" src="assets/personajes/ricardo.webp" data-full="assets/full/ricardo.webp" alt="Ricardo, el padre" width="480" height="1152"></div>
+          <figcaption><b>Ricardo</b><span>El padre</span><span>40 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.92" src="assets/personajes/claudia.webp" data-full="assets/full/claudia.webp" alt="Claudia, la hermana" width="480" height="1152"></div>
+          <figcaption><b>Claudia</b><span>Hija</span><span>17 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.92" src="assets/personajes/fiorella.webp" data-full="assets/full/fiorella.webp" alt="Fiorella, la hermana" width="480" height="1152"></div>
+          <figcaption><b>Fiorella</b><span>Hija</span><span>17 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.8" src="assets/personajes/mateo.webp" data-full="assets/full/mateo.webp" alt="Mateo, el hijo" width="480" height="1152"></div>
+          <figcaption><b>Mateo</b><span>Hijo</span><span>12 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.98" src="assets/personajes/alberto.webp" data-full="assets/full/alberto.webp" alt="Alberto, el abuelo" width="480" height="1152"></div>
+          <figcaption><b>Alberto</b><span>El abuelo</span><span>~70 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.88" src="assets/personajes/cristina.webp" data-full="assets/full/cristina.webp" alt="Cristina, la abuela" width="480" height="1152"></div>
+          <figcaption><b>Cristina</b><span>La abuela</span><span>~70 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.91" src="assets/personajes/martha.webp" data-full="assets/full/martha.webp" alt="Martha, hermana segunda" width="480" height="1152"></div>
+          <figcaption><b>Martha</b><span>Hermana de Sonia</span><span>25 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.93" src="assets/personajes/rocio.webp" data-full="assets/full/rocio.webp" alt="Rocío, hermana menor" width="480" height="1152"></div>
+          <figcaption><b>Rocío</b><span>Hermana de Sonia</span><span>20 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:1" src="assets/personajes/helmut.webp" data-full="assets/full/helmut.webp" alt="Helmut, el vecino alemán" width="480" height="1152"></div>
+          <figcaption><b>Helmut</b><span>El vecino</span><span>~60 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.92" src="assets/personajes/ruth.webp" data-full="assets/full/ruth.webp" alt="Ruth, la vecina alemana" width="480" height="1152"></div>
+          <figcaption><b>Ruth</b><span>La vecina</span><span>~58–60 años</span></figcaption>
+        </figure>
+      </div>
+      <div class="fichas">
+<article class="ficha vidrio"><h4>Sonia</h4><p>39 años. Madre de Mateo, Claudia y Fiorella, y esposa de Ricardo. Es ama de casa, bonita, de piel clara, se cuida, se maquilla discretamente y viste ropa bonita, femenina y recatada. Tiene sensibilidad artística, inquietudes, sueños y talento que van más allá de su vida doméstica. Su evolución es uno de los ejes importantes de la serie.</p></article>
+<article class="ficha vidrio"><h4>Ricardo</h4><p>40 años. Padre de Mateo, Claudia y Fiorella, y esposo de Sonia. Es marino de la Marina de Guerra del Perú. Moreno, de cabello corto y ondulado, atlético sin ser corpulento y de aspecto serio. Viste el uniforme azul marino de la época. Es un hombre que transmite disciplina, autoridad y seriedad.</p></article>
+<article class="ficha vidrio"><h4>Claudia</h4><p>17 años. Una de las mellizas, hija de Sonia y Ricardo y hermana de Mateo y Fiorella. Es la más moderna, juvenil y rebelde de las dos. Su estilo es más desenfadado, con jeans de moda de los años 80, ropa juvenil, zapatillas y una actitud espontánea.</p></article>
+<article class="ficha vidrio"><h4>Fiorella</h4><p>17 años. La otra melliza, hija de Sonia y Ricardo y hermana de Mateo y Claudia. Es diferente a su hermana, más elegante, ordenada, femenina y formal. Tiene una apariencia más cuidada y un estilo de vestir más clásico para la época.</p></article>
+<article class="ficha vidrio"><h4>Mateo</h4><p>12 años. Protagonista de la serie. Es hijo de Sonia y Ricardo. Cumple 12 años el domingo 23 de junio de 1985, el mismo día en que Perú juega contra Argentina y Juan Carlos Oblitas marca el gol de la victoria. Es un niño y su historia es el punto de vista central de la serie.</p></article>
+<article class="ficha vidrio"><h4>Alberto</h4><p>Aproximadamente 70 años. Padre de Sonia, Martha y Rocío, y abuelo materno de Mateo, Claudia y Fiorella. Es un antiguo capitán de Caballería del Perú que combatió en el conflicto del 45. Es alto, viejo, de cabello canoso peinado hacia atrás y usa lentes. Ya no lleva uniforme militar, sino ropa de época como guayaberas, pantalones de vestir y zapatos elegantes. Conserva la presencia y el porte de un antiguo militar.</p></article>
+<article class="ficha vidrio"><h4>Cristina</h4><p>Aproximadamente 70 años. Madre de Sonia, Martha y Rocío, y abuela materna de Mateo, Claudia y Fiorella. Es una mujer tradicional, cuidada y arreglada, con el cabello bastante canoso y un buen peinado de la época. No es especialmente religiosa, pero conserva las costumbres católicas y lleva un escapulario. Es una señora de su época que se preocupa por su apariencia.</p></article>
+<article class="ficha vidrio"><h4>Martha</h4><p>25 años. Hermana menor de Sonia y hermana mayor de Rocío. Es tía de Mateo, Claudia y Fiorella. Es más recatada, conservadora, seria y formal. Viste ropa más tapada y clásica, usa lentes y transmite una personalidad algo santurrona y rígida.</p></article>
+<article class="ficha vidrio"><h4>Rocío</h4><p>20 años. Hermana menor de Sonia y Martha, y tía de Mateo, Claudia y Fiorella. Es la más joven de las tres hermanas. Morena, delgada, juvenil, alegre y rebelde. Tiene el cabello largo y lacio, viste con una moda juvenil de los años 80, jeans, camisetas y botas. Su apariencia y actitud contrasta con la personalidad más formal de Sonia y Martha.</p></article>
+<article class="ficha vidrio"><h4>Helmut</h4><p>Aproximadamente 60 años. Vecino de la familia. Es alemán, comerciante y lleva muchos años viviendo en Perú. Tiene una apariencia intelectual, casi de científico o profesor, con cabello gris, bigote, lentes y una expresión seria y observadora. Viste principalmente en tonos azules. Es reservado y su pasado es poco conocido.</p></article>
+<article class="ficha vidrio"><h4>Ruth</h4><p>Aproximadamente 58–60 años. Esposa de Helmut y vecina de la familia. Alemana, comerciante, lleva muchos años viviendo en Perú. Es más cálida y sociable en apariencia que Helmut, está cuidada y tiene un estilo clásico de los años 80. El matrimonio no tiene hijos y se sabe poco de su historia personal.</p></article>
+      </div>
+      <h3 class="sub">Relaciones familiares</h3>
+      <ul class="relaciones vidrio">
+        <li>Alberto y Cristina: padres de Sonia, Martha y Rocío.</li>
+        <li>Sonia y Ricardo: matrimonio y padres de Mateo, Claudia y Fiorella.</li>
+        <li>Mateo: hijo de Sonia y Ricardo; hermano menor de Claudia y Fiorella.</li>
+        <li>Claudia y Fiorella: mellizas de 17 años.</li>
+        <li>Martha: hermana menor de Sonia, tía de los niños.</li>
+        <li>Rocío: hermana menor de Sonia y Martha, tía de los niños.</li>
+        <li>Helmut y Ruth: matrimonio alemán, vecinos de la familia, sin hijos.</li>
+      </ul>
+      <h3 class="sub">Personajes secundarios</h3>
+      <div class="elenco">
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.78" src="assets/personajes/dino.webp" data-full="assets/full/dino.webp" alt="Dino, amigo de mateo" width="480" height="1152" loading="lazy"></div>
+          <figcaption><b>Dino</b><span>Amigo de Mateo</span><span>11 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.72" src="assets/personajes/milagros.webp" data-full="assets/full/milagros.webp" alt="Milagros, amiga de mateo" width="480" height="1152" loading="lazy"></div>
+          <figcaption><b>Milagros</b><span>Amiga de Mateo</span><span>11 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:1" src="assets/personajes/ricky.webp" data-full="assets/full/ricky.webp" alt="Ricky, presentador" width="480" height="1152" loading="lazy"></div>
+          <figcaption><b>Ricky</b><span>Presentador</span><span>28 años</span></figcaption>
+        </figure>
+        <figure class="personaje">
+          <div class="fig"><img style="--k:0.93" src="assets/personajes/sonia_tv.webp" data-full="assets/full/sonia_tv.webp" alt="Carola, presentadora" width="480" height="1152" loading="lazy"></div>
+          <figcaption><b>Carola</b><span>Presentadora</span><span>25 años</span></figcaption>
+        </figure>
+      </div>
+      <p class="mini">Amigos de Mateo</p>
+      <div class="fichas">
+<article class="ficha vidrio"><h4>Milagros</h4><p>11 años. Amiga de Mateo y una de las invitadas a su cumpleaños. Es una niña inocente, algo tímida, despistada y con cara de lorna. Lleva el cabello oscuro en dos colitas con lazos blancos y viste un vestido blanco bonito, de niña, con medias blancas y zapatos clásicos. Tiene una apariencia dulce y algo ingenua.</p></article>
+<article class="ficha vidrio"><h4>Dino</h4><p>11 años. Amigo de Mateo y uno de los invitados a su cumpleaños. Es un niño gordito, de cara redonda, cabello oscuro y ondulado, con una expresión alegre y una sonrisa contagiosa. Es simpático, espontáneo y tiene aspecto de ser un niño divertido, de esos que siempre están de buen humor. Viste ropa infantil deportiva y casual propia de 1985, con polos de rayas, shorts amplios, medias deportivas y zapatillas de la época.</p></article>
+      </div>
+      <p class="mini">Presentadores de televisión</p>
+      <div class="fichas">
+<article class="ficha vidrio"><h4>Ricky<span class="rol">Presentador</span></h4><p>28 años. Presentador de televisión y pareja televisiva de Carola. Es el típico pata limeño de los años 80, churro, carismático, coqueto, canchero y casanova. Tiene una sonrisa encantadora, cabello oscuro con volumen y una personalidad muy segura. Le gusta llamar la atención y sabe perfectamente que es atractivo. Viste ropa moderna y colorida, chaquetas ochenteras, camisetas, pantalones claros, zapatillas llamativas y accesorios. Es el típico galán de televisión que parece estar siempre conquistando a alguien.</p></article>
+<article class="ficha vidrio"><h4>Carola<span class="rol">Presentadora</span></h4><p>25 años. Presentadora de televisión y pareja televisiva de Ricky. Es la típica mujer bonita de la televisión peruana de los años 80, alegre, encantadora, fotogénica y muy arreglada. Tiene cabello con mucho volumen, maquillaje de televisión, una sonrisa amplia y una presencia muy femenina y glamorosa. Viste colores fuertes, blusas con volumen, minifaldas, cinturones grandes, botas y accesorios llamativos. Frente a las cámaras transmite simpatía, seguridad y una imagen de mujer moderna, perfecta y feliz.</p></article>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="casa">
+      <h2 id="casa">La casa familiar</h2>
+      <div class="vistas">
+        <figure class="vista "><img src="assets/casa/sala1.webp" data-full="assets/full/sala1.webp" alt="Sala y comedor" width="900" height="507" loading="lazy"><figcaption>Sala y comedor</figcaption></figure>
+        <figure class="vista "><img src="assets/casa/cumpleanos.webp" data-full="assets/full/cumpleanos.webp" alt="Cumpleaños de Mateo, la casa decorada" width="900" height="507" loading="lazy"><figcaption>Cumpleaños de Mateo, la casa decorada</figcaption></figure>
+      </div>
+      <figure class="vista planta"><img src="assets/casa/planta.webp" data-full="assets/full/planta.webp" alt="Plano de la planta baja: cocina, comedor, sala e ingreso" width="1400" height="695" loading="lazy"></figure>
+      <div class="vistas chicas">
+        <figure class="vista "><img src="assets/casa/calle.webp" data-full="assets/full/calle.webp" alt="Calle San Antonio, Miraflores" width="900" height="507" loading="lazy"><figcaption>Calle San Antonio, Miraflores</figcaption></figure>
+        <figure class="vista "><img src="assets/casa/cocina.webp" data-full="assets/full/cocina.webp" alt="Cocina" width="900" height="507" loading="lazy"><figcaption>Cocina</figcaption></figure>
+        <figure class="vista "><img src="assets/casa/sala2.webp" data-full="assets/full/sala2.webp" alt="Sala, otro ángulo" width="900" height="508" loading="lazy"><figcaption>Sala, otro ángulo</figcaption></figure>
+        <figure class="vista "><img src="assets/casa/telefono.webp" data-full="assets/full/telefono.webp" alt="Teléfono" width="900" height="600" loading="lazy"><figcaption>Teléfono</figcaption></figure>
+        <figure class="vista "><img src="assets/casa/tv.webp" data-full="assets/full/tv.webp" alt="Televisor" width="900" height="600" loading="lazy"><figcaption>Televisor</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="mundo-show">
+      <h2 id="mundo-show">El mundo del show</h2>
+      <div class="vistas">
+        <figure class="vista"><img src="assets/show/entrevistas.webp" data-full="assets/full/entrevistas.webp" alt="Set de entrevistas a las participantes" width="900" height="507" loading="lazy"><figcaption>Set de entrevistas a las participantes</figcaption></figure>
+        <figure class="vista"><img src="assets/show/show.webp" data-full="assets/full/show.webp" alt="El show en vivo de Mamá Cool" width="900" height="507" loading="lazy"><figcaption>El show en vivo de Mamá Cool</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="gol">
+      <h2 id="gol">El gol de Oblitas</h2>
+      <figure class="video">
+        <video controls preload="metadata" playsinline poster="assets/gol.jpg" src="assets/gol.mp4"></video>
+        <figcaption>Perú 1-0 Argentina, 23 de junio de 1985. Lo que la familia ve en la televisión.</figcaption>
+      </figure>
+    </section>
+
+    <section class="seccion" aria-labelledby="capitulos">
+      <div class="cabeza-tira">
+        <div>
+          <h2 id="capitulos">Seis capítulos</h2>
+          <p class="total">3 minutos cada uno, 18 minutos en total.</p>
+        </div>
+        <div class="nav-tira" id="nav-tira" hidden>
+          <button type="button" id="ant" aria-label="Capítulos anteriores">Anterior</button>
+          <button type="button" id="sig" aria-label="Capítulos siguientes">Siguiente</button>
+        </div>
+      </div>
+
+      <div class="tira">
+        <div class="perf" aria-hidden="true"></div>
+        <div class="tira-scroll" id="tira" tabindex="0" role="region" aria-label="Capítulos de Mamá Cool">
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 1</span><span>1A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #8a5430, #2c3d3f)"><span class="etq">Foto cap. 1</span></div>
+            <h3>Capítulo 1</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 2</span><span>2A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #a8372a, #33443f)"><span class="etq">Foto cap. 2</span></div>
+            <h3>Capítulo 2</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 3</span><span>3A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #c28a2a, #2e3f45)"><span class="etq">Foto cap. 3</span></div>
+            <h3>Capítulo 3</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 4</span><span>4A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #6f8c88, #3a2c27)"><span class="etq">Foto cap. 4</span></div>
+            <h3>Capítulo 4</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 5</span><span>5A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #9b4a2e, #263a40)"><span class="etq">Foto cap. 5</span></div>
+            <h3>Capítulo 5</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+          <article class="cuadro">
+            <div class="num" aria-hidden="true"><span>▸ 6</span><span>6A</span></div>
+            <div class="foto" style="--g: linear-gradient(135deg, #d0a03a, #5a3226)"><span class="etq">Foto cap. 6</span></div>
+            <h3>Capítulo 6</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
+          </article>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="cancion">
+      <h2 id="cancion">La canción</h2>
+      <div class="reproductor vidrio">
+        <button class="play" id="play" type="button" aria-label="Reproducir"><span></span></button>
+        <div class="pista-audio">
+          <h3>Mamá Cool</h3>
+          <p class="sub">Tema de la serie, en español</p>
+          <input type="range" id="barra" min="0" max="100" value="0" step="0.1" aria-label="Posición de la canción">
+          <div class="tiempos"><span id="t-act">0:00</span><span id="t-tot">0:30</span></div>
+          <p class="aviso" id="aviso" hidden>Canción por agregar: assets/mama-cool.mp3</p>
+        </div>
+        <audio id="audio" src="assets/mama-cool.mp3" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="lenguaje">
+      <h2 id="lenguaje">El lenguaje visual</h2>
+      <article class="paso">
+        <div class="figs"><figure class="vista"><img src="assets/full/l1.webp" data-full="assets/full/l1.webp" alt="Puesta en escena" width="1448" height="1086" loading="lazy"></figure></div>
+        <div class="explica"><h3>01 Puesta en escena</h3><p>Es el cumpleaños de Mateo: Sonia sopla las velas con él a su lado y la familia los rodea aplaudiendo. Nadie posa para la cámara. Cada personaje ocupa un lugar dentro del espacio, unos en primer plano y otros al fondo, y el encuadre está compuesto con profundidad. Así se entiende quién es quién sin explicarlo.</p></div>
+      </article>
+      <article class="paso">
+        <div class="figs"><figure class="vista"><img src="assets/full/l2.webp" data-full="assets/full/l2.webp" alt="Cámara" width="1448" height="1086" loading="lazy"></figure></div>
+        <div class="explica"><h3>02 Cámara</h3><p>Steadicam, movimiento fluido, plano largo. La línea punteada muestra el recorrido de la cámara: un giro amplio que acompaña a Sonia por la casa. No corta de un plano a otro, se desplaza por el espacio mientras la familia aparece y se mueve detrás de ella.</p></div>
+      </article>
+      <article class="paso">
+        <div class="figs"><figure class="vista"><img src="assets/full/l3a.webp" data-full="assets/full/l3a.webp" alt="Plano de coreografía" width="1672" height="941" loading="lazy"></figure></div>
+        <div class="explica"><h3>03 Coreografía</h3><p>La planta baja de la casa vista desde arriba. Los puntos rojos son los actores y las flechas punteadas, sus desplazamientos entre la cocina, el comedor, la sala y el ingreso. El ícono de cámara en la entrada marca la Steadicam. Los actores se mueven y la cámara los sigue.</p></div>
+      </article>
+      <article class="paso">
+        <div class="figs"><div class="graf" aria-label="35 mm, formato 4:3, Kodak">
+          <div class="dato"><b>35 mm</b><span>Óptica principal</span></div>
+          <div class="dato"><i class="cuadro" aria-hidden="true">4:3</i><span>Formato</span></div>
+          <div class="dato"><b>Kodak</b><span>Película de los años 80</span></div>
+        </div></div>
+        <div class="explica"><h3>04 Óptica y formato</h3><p>La óptica principal es un lente de 35 mm: perspectiva natural, espacio y contexto, profundidad y cercanía con los personajes. El formato propuesto es 4:3, un cuadro más cercano a la imagen televisiva y cinematográfica de 1985.</p></div>
+      </article>
+    </section>
+
+    <section class="seccion" aria-label="Presupuesto y acuerdo">
+      <div class="acciones">
+        <button class="boton" type="button" id="b-presupuesto" aria-expanded="false" aria-controls="d-presupuesto">Presupuesto</button>
+        <button class="boton" type="button" id="b-acuerdo" aria-expanded="false" aria-controls="d-acuerdo">Acuerdo</button>
+      </div>
+      <div class="detalle vidrio" id="d-presupuesto" hidden>
+        <h3>Presupuesto</h3>
+        <p>Por completar.</p>
+      </div>
+      <div class="detalle vidrio" id="d-acuerdo" hidden>
+        <p>Por completar.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nota">
+    <button type="button" id="b-nota" aria-expanded="false" aria-controls="d-nota">© Martin Hawie</button>
+    <div id="d-nota" class="nota-texto" hidden>
+      <h3>Nota de confidencialidad</h3>
+      <p>Este material se comparte únicamente para la realización de una serie hecha en IA.<br>La historia, el concepto y los personajes de Mamá Cool son creación original de Martin Hawie y pertenecen a su autor. Agradezco que este material sea tratado de manera confidencial y que no sea compartido, reproducido ni utilizado para otros fines sin mi autorización.</p>
+      <p>Todos los derechos reservados.</p>
+      <p>Lima, 01.12.2026</p>
+      <p>Martin Hawie</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var tira = document.getElementById('tira');
+  var nav = document.getElementById('nav-tira');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function revisar() { nav.hidden = !(tira.scrollWidth > tira.clientWidth + 2); }
+  function mover(dir) {
+    tira.scrollBy({ left: dir * tira.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.getElementById('ant').addEventListener('click', function () { mover(-1); });
+  document.getElementById('sig').addEventListener('click', function () { mover(1); });
+  window.addEventListener('resize', revisar);
+  revisar();
+})();
+
+/* presupuesto y acuerdo */
+(function () {
+  var pares = ['presupuesto', 'acuerdo'];
+  pares.forEach(function (id) {
+    document.getElementById('b-' + id).addEventListener('click', function () {
+      var abierto = this.getAttribute('aria-expanded') === 'true';
+      pares.forEach(function (otro) {
+        var b = document.getElementById('b-' + otro);
+        var d = document.getElementById('d-' + otro);
+        var abrir = otro === id && !abierto;
+        b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+        d.hidden = !abrir;
+      });
+    });
+  });
+})();
+
+/* reproductor */
+(function () {
+  var audio = document.getElementById('audio');
+  var play = document.getElementById('play');
+  var barra = document.getElementById('barra');
+  var act = document.getElementById('t-act');
+  var tot = document.getElementById('t-tot');
+  var aviso = document.getElementById('aviso');
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function falta() { aviso.hidden = false; play.classList.remove('sonando'); }
+  audio.addEventListener('error', falta);
+  audio.addEventListener('loadedmetadata', function () { tot.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function () {
+    act.textContent = fmt(audio.currentTime);
+    if (audio.duration) barra.value = (audio.currentTime / audio.duration) * 100;
+  });
+  audio.addEventListener('ended', function () { play.classList.remove('sonando'); play.setAttribute('aria-label', 'Reproducir'); });
+  play.addEventListener('click', function () {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(falta);
+      play.classList.add('sonando'); play.setAttribute('aria-label', 'Pausar');
+    } else {
+      audio.pause();
+      play.classList.remove('sonando'); play.setAttribute('aria-label', 'Reproducir');
+    }
+  });
+  barra.addEventListener('input', function () {
+    if (audio.duration) audio.currentTime = (barra.value / 100) * audio.duration;
+  });
+})();
+
+/* papelitos plateados y dorados que caen y se disuelven */
+(function () {
+  var cv = document.getElementById('confeti');
+  var cx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colores = ['#E4E8EB', '#BFC7CE', '#9FA9B1', '#F2B632', '#E3A826', '#FBD774', '#D2402B', '#86AEA9'];
+  var pesos = [3, 3, 2, 4, 3, 2, 1, 1];
+  var bolsa = [];
+  pesos.forEach(function (p, i) { for (var k = 0; k < p; k++) bolsa.push(colores[i]); });
+  var W, H, dpr, piezas = [];
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, Math.max(36, W / 16)));
+    piezas = [];
+    for (var i = 0; i < n; i++) piezas.push(nueva(true));
+  }
+  function nueva(inicio) {
+    var largo = 12 + Math.random() * 20;
+    return {
+      x: Math.random() * W,
+      y: inicio ? Math.random() * H : -40 - Math.random() * 120,
+      w: 5 + Math.random() * 6,
+      h: largo,
+      v: 0.35 + Math.random() * 0.75,
+      giro: Math.random() * Math.PI * 2,
+      dg: (Math.random() - 0.5) * 0.03,
+      fase: Math.random() * Math.PI * 2,
+      df: 0.03 + Math.random() * 0.05,
+      bal: 0.3 + Math.random() * 0.7,
+      t: Math.random() * 100,
+      c: bolsa[Math.floor(Math.random() * bolsa.length)]
+    };
+  }
+  function pintar(p) {
+    var y = p.y / H;
+    // entra y se disuelve: aparece arriba, se desvanece al caer
+    var a = Math.max(0, Math.min(1, y * 6, (1 - y) * 1.6)) * 0.5;
+    if (a <= 0) return;
+    var brillo = Math.abs(Math.cos(p.fase));
+    cx.save();
+    cx.globalAlpha = a * (0.45 + 0.55 * brillo);
+    cx.translate(p.x, p.y);
+    cx.rotate(p.giro);
+    cx.scale(0.25 + 0.75 * brillo, 1);
+    cx.fillStyle = p.c;
+    cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    cx.restore();
+  }
+  function avanzar() {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < piezas.length; i++) {
+      var p = piezas[i];
+      p.t += 0.02;
+      p.y += p.v;
+      p.x += Math.sin(p.t) * p.bal;
+      p.giro += p.dg;
+      p.fase += p.df;
+      if (p.y > H + 40) piezas[i] = nueva(false);
+      pintar(piezas[i]);
+    }
+    if (!reduce) requestAnimationFrame(avanzar);
+  }
+  window.addEventListener('resize', medir);
+  medir();
+  avanzar();
+})();
+</script>
+<div class="visor" id="visor" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<script>
+(function () {
+  var imgs = document.querySelectorAll('img[data-full]');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  imgs.forEach(function (im) {
+    im.tabIndex = 0;
+    if (quieto) return;
+    im.addEventListener('mousemove', function (e) {
+      var r = im.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      im.style.transform = 'perspective(700px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg) scale(1.03)';
+    });
+    im.addEventListener('mouseleave', function () { im.style.transform = ''; });
+  });
+  var visor = document.getElementById('visor'), vi = visor.querySelector('img');
+  function abrir(im) { vi.src = im.getAttribute('data-full'); vi.alt = im.alt; visor.classList.add('abierto'); }
+  function cerrar() { visor.classList.remove('abierto'); vi.removeAttribute('src'); }
+  imgs.forEach(function (im) {
+    im.addEventListener('click', function () { abrir(im); });
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(im); });
+  });
+  visor.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('b-nota'), d = document.getElementById('d-nota');
+  b.addEventListener('click', function () {
+    var abierto = d.hasAttribute('hidden');
+    if (abierto) { d.removeAttribute('hidden'); } else { d.setAttribute('hidden', ''); }
+    b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>
