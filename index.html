@@ -240,6 +240,18 @@ h1 {
 .boton.descarga { margin-top: 20px; text-decoration: none; }
 .boton.descarga::after { content: "↓"; }
 
+.f-nota { display: grid; gap: 14px; max-width: 560px; }
+.f-nota label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--suave); }
+.f-nota input, .f-nota textarea { font: 400 1rem var(--texto); color: var(--papel); background: var(--vidrio); border: 1px solid var(--vidrio-borde); border-radius: 6px; padding: 11px 14px; resize: vertical; }
+.f-nota .boton::after { content: ""; }
+.f-nota .boton { justify-self: start; justify-content: center; }
+.n-estado { min-height: 1.2em; font-size: 0.88rem; color: var(--suave); }
+.n-lista { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; max-width: 560px; }
+.n-lista li { padding: 16px 18px; border: 1px solid var(--vidrio-borde); border-radius: 6px; background: var(--vidrio); }
+.n-lista b { font-size: 0.95rem; }
+.n-lista time { display: block; font-size: 0.78rem; color: var(--suave); margin: 2px 0 8px; }
+.n-lista p { white-space: pre-wrap; line-height: 1.55; font-size: 0.95rem; }
+
 /* look */
 .look { display: grid; gap: 28px; margin-top: 28px; }
 @media (min-width: 860px) { .look { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
@@ -357,6 +369,40 @@ h1 {
 .pista-audio input[type="range"] { width: 100%; margin: 12px 0 2px; accent-color: var(--amarillo); }
 .tiempos { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--suave); font-variant-numeric: tabular-nums; }
 .aviso { margin-top: 8px; font-size: 0.88rem; color: var(--amarillo); }
+
+/* notas compartidas */
+(function () {
+  var URL_ = 'https://wznvgxdmgsibcwesjxbn.supabase.co/rest/v1/notas_mama_cool';
+  var KEY = 'sb_publishable_uPQCOeHeCnyEhi3Q-h6vKQ_-0MwHqWq';
+  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+  var lista = document.getElementById('n-lista'), est = document.getElementById('n-estado');
+  var autor = document.getElementById('n-autor'), texto = document.getElementById('n-texto');
+  try { autor.value = localStorage.getItem('mc-autor') || ''; } catch (e) {}
+  function pintar(filas) {
+    lista.textContent = '';
+    filas.forEach(function (n) {
+      var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
+      b.textContent = n.autor; p.textContent = n.texto;
+      t.textContent = new Date(n.created_at).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
+      li.appendChild(b); li.appendChild(t); li.appendChild(p); lista.appendChild(li);
+    });
+  }
+  function cargar() {
+    fetch(URL_ + '?select=autor,texto,created_at&order=created_at.desc&limit=200', { headers: H })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(pintar)
+      .catch(function () { est.textContent = 'No se pudieron cargar las notas.'; });
+  }
+  document.getElementById('f-nota').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = autor.value.trim(), t = texto.value.trim();
+    if (!a || !t) return;
+    est.textContent = 'Guardando…';
+    fetch(URL_, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ autor: a, texto: t }) })
+      .then(function (r) { if (!r.ok) throw 0; texto.value = ''; est.textContent = 'Nota guardada.'; try { localStorage.setItem('mc-autor', a); } catch (e) {} cargar(); })
+      .catch(function () { est.textContent = 'No se pudo guardar. Inténtalo de nuevo.'; });
+  });
+  document.getElementById('d-notas-wrap').addEventListener('toggle', function (e) { if (e.target.open) cargar(); });
+})();
 
 /* presupuesto y acuerdo */
 .acciones { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -735,6 +781,20 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
         </div></div>
         <div class="explica"><h3>04 Óptica y formato</h3><p>La óptica principal es un lente de 35 mm: perspectiva natural, espacio y contexto, profundidad y cercanía con los personajes. El formato propuesto es 16:9.</p></div>
       </article>
+      </details>
+    </section>
+
+    <section class="seccion" aria-labelledby="notas">
+      <h2 id="notas">Notas</h2>
+      <details class="desplegable" id="d-notas-wrap">
+<summary class="boton">Ver y escribir notas</summary>
+        <form id="f-nota" class="f-nota">
+          <label>Nombre<input id="n-autor" maxlength="60" required autocomplete="name"></label>
+          <label>Nota<textarea id="n-texto" maxlength="2000" rows="4" required></textarea></label>
+          <button class="boton" type="submit" id="n-enviar">Guardar nota</button>
+          <p id="n-estado" class="n-estado" role="status"></p>
+        </form>
+        <ul id="n-lista" class="n-lista"></ul>
       </details>
     </section>
 
