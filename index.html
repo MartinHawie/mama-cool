@@ -235,6 +235,10 @@ h1 {
 .cuadro .min { font-size: 0.85rem; color: var(--suave); }
 .cuadro .sin { font-size: 0.9rem; color: var(--suave); font-style: italic; }
 
+.toma { margin-top: 28px; max-width: 70ch; }
+.toma h3 { font-size: 1.1rem; letter-spacing: 0.04em; color: var(--amarillo); }
+.toma p { margin-top: 12px; line-height: 1.6; text-align: justify; hyphens: auto; font-size: 0.95rem; }
+
 /* look */
 .look { display: grid; gap: 28px; margin-top: 28px; }
 @media (min-width: 860px) { .look { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
@@ -680,53 +684,14 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
     </section>
 
     <section class="seccion" aria-labelledby="capitulos">
-      <div class="cabeza-tira">
-        <div>
-          <h2 id="capitulos">Seis capítulos</h2>
-          <p class="total">3 minutos cada uno, 18 minutos en total.</p>
-        </div>
-        <div class="nav-tira" id="nav-tira" hidden>
-          <button type="button" id="ant" aria-label="Capítulos anteriores">Anterior</button>
-          <button type="button" id="sig" aria-label="Capítulos siguientes">Siguiente</button>
-        </div>
-      </div>
-
-      <div class="tira">
-        <div class="perf" aria-hidden="true"></div>
-        <div class="tira-scroll" id="tira" tabindex="0" role="region" aria-label="Capítulos de Mamá Cool">
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 1</span><span>1A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #8a5430, #2c3d3f)"><span class="etq">Foto cap. 1</span></div>
-            <h3>Capítulo 1</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 2</span><span>2A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #a8372a, #33443f)"><span class="etq">Foto cap. 2</span></div>
-            <h3>Capítulo 2</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 3</span><span>3A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #c28a2a, #2e3f45)"><span class="etq">Foto cap. 3</span></div>
-            <h3>Capítulo 3</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 4</span><span>4A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #6f8c88, #3a2c27)"><span class="etq">Foto cap. 4</span></div>
-            <h3>Capítulo 4</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 5</span><span>5A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #9b4a2e, #263a40)"><span class="etq">Foto cap. 5</span></div>
-            <h3>Capítulo 5</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-          <article class="cuadro">
-            <div class="num" aria-hidden="true"><span>▸ 6</span><span>6A</span></div>
-            <div class="foto" style="--g: linear-gradient(135deg, #d0a03a, #5a3226)"><span class="etq">Foto cap. 6</span></div>
-            <h3>Capítulo 6</h3><p class="min">3 min</p><p class="sin">Sinopsis por completar</p>
-          </article>
-        </div>
-        <div class="perf" aria-hidden="true"></div>
-      </div>
+      <h2 id="capitulos">Capítulo 1: Mamá, tú puedes</h2>
+      <article class="toma">
+        <h3>TOMA 1 — PLANO AÉREO</h3>
+        <p>La cámara sobrevuela la Costa Verde. Vemos el océano Pacífico y la línea del horizonte. El sol de la tarde, bajo y de frente a la cámara, produce un fuerte contraluz y destellos (flares) en el lente.</p>
+        <p>La cámara avanza desde la costa hacia el barrio de San Antonio, en Miraflores, y comienza a descender sobre las casas. Vemos los techos, ropa tendida en las azoteas y un perro sobre uno de los techos. Más abajo, en la calle, unos niños juegan fútbol.</p>
+        <p>La cámara continúa descendiendo y se dirige hacia una casa. Se aproxima a una de sus ventanas. A medida que se acerca, el interior comienza a hacerse visible a través del cristal. Vemos a la familia reunida en la sala, siguiendo el partido de fútbol por televisión.</p>
+        <p>La cámara termina frente a la ventana.</p>
+      </article>
     </section>
 
     <section class="seccion" aria-labelledby="cancion">
@@ -797,20 +762,6 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 </div>
 
 <script>
-(function () {
-  var tira = document.getElementById('tira');
-  var nav = document.getElementById('nav-tira');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function revisar() { nav.hidden = !(tira.scrollWidth > tira.clientWidth + 2); }
-  function mover(dir) {
-    tira.scrollBy({ left: dir * tira.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  document.getElementById('ant').addEventListener('click', function () { mover(-1); });
-  document.getElementById('sig').addEventListener('click', function () { mover(1); });
-  window.addEventListener('resize', revisar);
-  revisar();
-})();
-
 /* presupuesto y acuerdo */
 (function () {
   var pares = ['presupuesto', 'acuerdo'];
