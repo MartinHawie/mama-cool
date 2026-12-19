@@ -269,7 +269,15 @@ h1 {
 .f-nota .boton { justify-self: start; justify-content: center; }
 .n-estado { min-height: 1.2em; font-size: 0.88rem; color: var(--suave); }
 .n-lista { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; max-width: 560px; }
-.n-lista li { padding: 16px 18px; border: 1px solid var(--vidrio-borde); border-radius: 6px; background: var(--vidrio); }
+.n-lista li { padding: 0; border: 1px solid var(--vidrio-borde); border-radius: 6px; background: var(--vidrio); }
+.n-lista summary { cursor: pointer; padding: 14px 18px; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.n-lista summary::-webkit-details-marker { display: none; }
+.n-lista summary::after { content: "+"; color: var(--amarillo); font-size: 1.2rem; }
+.n-lista details[open] summary::after { content: "–"; }
+.n-lista summary time { margin: 0 0 0 auto; }
+.n-lista details[open] summary { padding-bottom: 6px; }
+.n-lista details > p, .n-lista details > .n-borrar { margin-left: 18px; margin-right: 18px; }
+.n-lista details[open] { padding-bottom: 16px; }
 .n-lista b { font-size: 0.95rem; }
 .n-lista time { display: block; font-size: 0.78rem; color: var(--suave); margin: 2px 0 8px; }
 .n-borrar { margin-top: 10px; font: 600 0.8rem var(--texto); color: var(--suave); background: none; border: 1px solid var(--vidrio-borde); border-radius: 5px; padding: 5px 12px; cursor: pointer; }
@@ -846,7 +854,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
   function pintar(filas) {
     lista.textContent = '';
     filas.forEach(function (n) {
-      var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
+      var li = document.createElement('li'), d = document.createElement('details'), sm = document.createElement('summary'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
       b.textContent = n.autor; p.textContent = n.texto;
       t.textContent = new Date(n.created_at).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
       var x = document.createElement('button'); x.type = 'button'; x.className = 'n-borrar'; x.textContent = 'Borrar';
@@ -856,7 +864,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
           .then(function (r) { if (!r.ok) throw 0; est.textContent = 'Nota borrada.'; cargar(); })
           .catch(function () { est.textContent = 'No se pudo borrar.'; });
       });
-      li.appendChild(b); li.appendChild(t); li.appendChild(p); li.appendChild(x); lista.appendChild(li);
+      sm.appendChild(b); sm.appendChild(t); d.appendChild(sm); d.appendChild(p); d.appendChild(x); li.appendChild(d); lista.appendChild(li);
     });
   }
   function cargar() {
