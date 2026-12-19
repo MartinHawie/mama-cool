@@ -272,6 +272,8 @@ h1 {
 .n-lista li { padding: 16px 18px; border: 1px solid var(--vidrio-borde); border-radius: 6px; background: var(--vidrio); }
 .n-lista b { font-size: 0.95rem; }
 .n-lista time { display: block; font-size: 0.78rem; color: var(--suave); margin: 2px 0 8px; }
+.n-borrar { margin-top: 10px; font: 600 0.8rem var(--texto); color: var(--suave); background: none; border: 1px solid var(--vidrio-borde); border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+.n-borrar:hover { color: var(--papel); border-color: var(--rojo); }
 .n-lista p { white-space: pre-wrap; line-height: 1.55; font-size: 0.95rem; }
 
 /* look */
@@ -847,11 +849,18 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
       var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
       b.textContent = n.autor; p.textContent = n.texto;
       t.textContent = new Date(n.created_at).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
-      li.appendChild(b); li.appendChild(t); li.appendChild(p); lista.appendChild(li);
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'n-borrar'; x.textContent = 'Borrar';
+      x.addEventListener('click', function () {
+        if (!x.dataset.ok) { x.dataset.ok = '1'; x.textContent = '¿Seguro? Borrar'; setTimeout(function () { delete x.dataset.ok; x.textContent = 'Borrar'; }, 3000); return; }
+        fetch(URL_ + '?id=eq.' + n.id, { method: 'DELETE', headers: H })
+          .then(function (r) { if (!r.ok) throw 0; est.textContent = 'Nota borrada.'; cargar(); })
+          .catch(function () { est.textContent = 'No se pudo borrar.'; });
+      });
+      li.appendChild(b); li.appendChild(t); li.appendChild(p); li.appendChild(x); lista.appendChild(li);
     });
   }
   function cargar() {
-    fetch(URL_ + '?capitulo=eq.' + encodeURIComponent(CAP) + '&select=autor,texto,created_at&order=created_at.desc&limit=200', { headers: H })
+    fetch(URL_ + '?capitulo=eq.' + encodeURIComponent(CAP) + '&select=id,autor,texto,created_at&order=created_at.desc&limit=200', { headers: H })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(pintar)
       .catch(function () { est.textContent = 'No se pudieron cargar las notas.'; });
   }
