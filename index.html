@@ -428,6 +428,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 .nota { margin-top: 24px; padding-block: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .nota button { font: inherit; font-size: 0.9rem; color: var(--suave); background: none; border: 0; padding: 6px 0; cursor: pointer; }
 .nota button:hover, .nota button:focus-visible { color: var(--papel); }
+.desplegable { margin-top: 20px; }
 .desplegable summary { list-style: none; cursor: pointer; display: inline-block; }
 .desplegable summary::-webkit-details-marker { display: none; }
 .desplegable[open] summary { background: rgba(242, 182, 50, 0.16); margin-bottom: 20px; }
@@ -567,7 +568,9 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
           <figcaption><b>Ruth</b><span>La vecina</span><span>~58–60 años</span></figcaption>
         </figure>
       </div>
-      <div class="fichas">
+      <details class="desplegable">
+<summary class="boton">Leer los personajes</summary>
+<div class="fichas">
 <article class="ficha vidrio"><h4>Sonia</h4><p>39 años. Madre de Mateo, Claudia y Fiorella, y esposa de Ricardo. Es ama de casa, bonita, de piel clara, se cuida, se maquilla discretamente y viste ropa bonita, femenina y recatada. Tiene sensibilidad artística, inquietudes, sueños y talento que van más allá de su vida doméstica. Su evolución es uno de los ejes importantes de la serie.</p></article>
 <article class="ficha vidrio"><h4>Ricardo</h4><p>40 años. Padre de Mateo, Claudia y Fiorella, y esposo de Sonia. Es marino de la Marina de Guerra del Perú. Moreno, de cabello corto y ondulado, atlético sin ser corpulento y de aspecto serio. Viste el uniforme azul marino de la época. Es un hombre que transmite disciplina, autoridad y seriedad.</p></article>
 <article class="ficha vidrio"><h4>Claudia</h4><p>17 años. Una de las mellizas, hija de Sonia y Ricardo y hermana de Mateo y Fiorella. Es la más moderna, juvenil y rebelde de las dos. Su estilo es más desenfadado, con jeans de moda de los años 80, ropa juvenil, zapatillas y una actitud espontánea.</p></article>
@@ -580,8 +583,11 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 <article class="ficha vidrio"><h4>Helmut</h4><p>Aproximadamente 60 años. Vecino de la familia. Es alemán, comerciante y lleva muchos años viviendo en Perú. Tiene una apariencia intelectual, casi de científico o profesor, con cabello gris, bigote, lentes y una expresión seria y observadora. Viste principalmente en tonos azules. Es reservado y su pasado es poco conocido.</p></article>
 <article class="ficha vidrio"><h4>Ruth</h4><p>Aproximadamente 58–60 años. Esposa de Helmut y vecina de la familia. Alemana, comerciante, lleva muchos años viviendo en Perú. Es más cálida y sociable en apariencia que Helmut, está cuidada y tiene un estilo clásico de los años 80. El matrimonio no tiene hijos y se sabe poco de su historia personal.</p></article>
       </div>
+</details>
       <h3 class="sub">Relaciones familiares</h3>
-      <ul class="relaciones vidrio">
+      <details class="desplegable">
+<summary class="boton">Leer las relaciones familiares</summary>
+<ul class="relaciones vidrio">
         <li>Alberto y Cristina: padres de Sonia, Martha y Rocío.</li>
         <li>Sonia y Ricardo: matrimonio y padres de Mateo, Claudia y Fiorella.</li>
         <li>Mateo: hijo de Sonia y Ricardo; hermano menor de Claudia y Fiorella.</li>
@@ -590,6 +596,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
         <li>Rocío: hermana menor de Sonia y Martha, tía de los niños.</li>
         <li>Helmut y Ruth: matrimonio alemán, vecinos de la familia, sin hijos.</li>
       </ul>
+</details>
       <h3 class="sub">Personajes secundarios</h3>
       <div class="elenco">
         <figure class="personaje">
@@ -610,15 +617,21 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
         </figure>
       </div>
       <p class="mini">Amigos de Mateo</p>
-      <div class="fichas">
+      <details class="desplegable">
+<summary class="boton">Leer a los amigos de Mateo</summary>
+<div class="fichas">
 <article class="ficha vidrio"><h4>Milagros</h4><p>11 años. Amiga de Mateo y una de las invitadas a su cumpleaños. Es una niña inocente, algo tímida, despistada y con cara de lorna. Lleva el cabello oscuro en dos colitas con lazos blancos y viste un vestido blanco bonito, de niña, con medias blancas y zapatos clásicos. Tiene una apariencia dulce y algo ingenua.</p></article>
 <article class="ficha vidrio"><h4>Dino</h4><p>11 años. Amigo de Mateo y uno de los invitados a su cumpleaños. Es un niño gordito, de cara redonda, cabello oscuro y ondulado, con una expresión alegre y una sonrisa contagiosa. Es simpático, espontáneo y tiene aspecto de ser un niño divertido, de esos que siempre están de buen humor. Viste ropa infantil deportiva y casual propia de 1985, con polos de rayas, shorts amplios, medias deportivas y zapatillas de la época.</p></article>
       </div>
+</details>
       <p class="mini">Presentadores de televisión</p>
-      <div class="fichas">
+      <details class="desplegable">
+<summary class="boton">Leer a los presentadores</summary>
+<div class="fichas">
 <article class="ficha vidrio"><h4>Ricky<span class="rol">Presentador</span></h4><p>28 años. Presentador de televisión y pareja televisiva de Carola. Es el típico pata limeño de los años 80, churro, carismático, coqueto, canchero y casanova. Tiene una sonrisa encantadora, cabello oscuro con volumen y una personalidad muy segura. Le gusta llamar la atención y sabe perfectamente que es atractivo. Viste ropa moderna y colorida, chaquetas ochenteras, camisetas, pantalones claros, zapatillas llamativas y accesorios. Es el típico galán de televisión que parece estar siempre conquistando a alguien.</p></article>
 <article class="ficha vidrio"><h4>Carola<span class="rol">Presentadora</span></h4><p>25 años. Presentadora de televisión y pareja televisiva de Ricky. Es la típica mujer bonita de la televisión peruana de los años 80, alegre, encantadora, fotogénica y muy arreglada. Tiene cabello con mucho volumen, maquillaje de televisión, una sonrisa amplia y una presencia muy femenina y glamorosa. Viste colores fuertes, blusas con volumen, minifaldas, cinturones grandes, botas y accesorios llamativos. Frente a las cámaras transmite simpatía, seguridad y una imagen de mujer moderna, perfecta y feliz.</p></article>
       </div>
+</details>
     </section>
 
     <section class="seccion" aria-labelledby="casa">
