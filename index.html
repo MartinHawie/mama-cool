@@ -428,6 +428,9 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 .nota { margin-top: 24px; padding-block: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .nota button { font: inherit; font-size: 0.9rem; color: var(--suave); background: none; border: 0; padding: 6px 0; cursor: pointer; }
 .nota button:hover, .nota button:focus-visible { color: var(--papel); }
+.desplegable summary { list-style: none; cursor: pointer; display: inline-block; }
+.desplegable summary::-webkit-details-marker { display: none; }
+.desplegable[open] summary { background: rgba(242, 182, 50, 0.16); margin-bottom: 20px; }
 .nota-texto { max-width: 62ch; font-size: 0.88rem; line-height: 1.6; color: var(--suave); }
 .nota-texto h3 { font-size: 0.95rem; margin-bottom: 10px; color: var(--papel); }
 .nota-texto p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
@@ -498,6 +501,8 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
     <section class="seccion" aria-labelledby="universo">
       <h2 id="universo">Contexto histórico y universo</h2>
       <p class="fecha">Lima, Perú. Domingo 23 de junio de 1985.</p>
+      <details class="desplegable">
+        <summary class="boton">Leer el contexto</summary>
       <div class="texto">
         <p>La historia de Mamá Cool comienza en el Perú de mediados de los años ochenta, un país atravesado por una profunda crisis económica, la violencia terrorista, la incertidumbre política, los apagones y las dificultades de la vida cotidiana. En las calles se respira preocupación, los recursos escasean y muchas familias deben aprender a convivir con una realidad que parece volverse cada día más complicada. Sin embargo, incluso en medio de ese contexto, la vida continúa. Las familias se reúnen, los niños juegan, la televisión ocupa un lugar central en los hogares, la música forma parte de la vida cotidiana y el fútbol sigue siendo una de las grandes pasiones capaces de unir a todo un país.</p>
         <p>El domingo 23 de junio de 1985 es un día especialmente importante para la familia protagonista. Ese día Mateo cumple doce años y, al mismo tiempo, el Perú se enfrenta a Argentina en un partido de fútbol que queda grabado en la memoria colectiva. La selección peruana consigue una victoria por 1-0 gracias al gol de Juan Carlos Oblitas, un resultado que provoca una enorme alegría en un país acostumbrado a las malas noticias. Durante esos minutos, el fútbol se convierte en una celebración colectiva, en una pequeña pausa frente a los problemas, en una razón para gritar, abrazarse y sentir que todavía es posible ganar.</p>
@@ -511,6 +516,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
         <p>Mamá Cool nace de ese contraste: un país que atraviesa tiempos difíciles, pero que todavía encuentra motivos para celebrar; una familia que vive sus problemas, sus contradicciones y sus pequeñas alegrías; un niño que sueña con ser futbolista y que, sin saberlo, empieza a cambiar la vida de su madre; y una mujer que, en medio de una realidad que parece haber definido su lugar en el mundo, descubre que quizás todavía puede ser mucho más de lo que todos creen.</p>
         <p>La serie observa el Perú de 1985 a través de la vida cotidiana, la familia, la televisión, el fútbol, la música, la cultura popular, los apagones y los sueños. Un mundo reconocible, lleno de humor, emoción, nostalgia y humanidad, en el que las grandes transformaciones pueden comenzar con algo tan pequeño como una frase pronunciada por un niño durante el cumpleaños de su madre, o una madre que, por primera vez, empieza a creer que ella también puede.</p>
       </div>
+      </details>
     </section>
 
     <section class="seccion" aria-labelledby="familia">
