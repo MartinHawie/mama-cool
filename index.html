@@ -235,9 +235,10 @@ h1 {
 .cuadro .min { font-size: 0.85rem; color: var(--suave); }
 .cuadro .sin { font-size: 0.9rem; color: var(--suave); font-style: italic; }
 
-.toma { margin-top: 28px; max-width: 70ch; }
-.toma h3 { font-size: 1.1rem; letter-spacing: 0.04em; color: var(--amarillo); }
+.toma { max-width: 70ch; }
 .toma p { margin-top: 12px; line-height: 1.6; text-align: justify; hyphens: auto; font-size: 0.95rem; }
+.boton.descarga { margin-top: 20px; text-decoration: none; }
+.boton.descarga::after { content: "↓"; }
 
 /* look */
 .look { display: grid; gap: 28px; margin-top: 28px; }
@@ -684,14 +685,18 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
     </section>
 
     <section class="seccion" aria-labelledby="capitulos">
-      <h2 id="capitulos">Capítulo 1: Mamá, tú puedes</h2>
-      <article class="toma">
-        <h3>TOMA 1 — PLANO AÉREO</h3>
+      <h2 id="capitulos">Capítulos</h2>
+      <details class="desplegable">
+<summary class="boton">Capítulo 1: Mamá, tú puedes</summary>
+        <a class="boton descarga" href="assets/capitulo-1.pdf" download="Mama-Cool-Capitulo-1.pdf">Descargar PDF</a>
+        <details class="desplegable toma">
+<summary class="boton">Toma 1 — Plano aéreo</summary>
         <p>La cámara sobrevuela la Costa Verde. Vemos el océano Pacífico y la línea del horizonte. El sol de la tarde, bajo y de frente a la cámara, produce un fuerte contraluz y destellos (flares) en el lente.</p>
         <p>La cámara avanza desde la costa hacia el barrio de San Antonio, en Miraflores, y comienza a descender sobre las casas. Vemos los techos, ropa tendida en las azoteas y un perro sobre uno de los techos. Más abajo, en la calle, unos niños juegan fútbol.</p>
         <p>La cámara continúa descendiendo y se dirige hacia una casa. Se aproxima a una de sus ventanas. A medida que se acerca, el interior comienza a hacerse visible a través del cristal. Vemos a la familia reunida en la sala, siguiendo el partido de fútbol por televisión.</p>
         <p>La cámara termina frente a la ventana.</p>
-      </article>
+        </details>
+      </details>
     </section>
 
     <section class="seccion" aria-labelledby="cancion">
