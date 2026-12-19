@@ -39,6 +39,28 @@ body {
   font: 400 1.0625rem/1.55 var(--texto);
 }
 
+/* menú */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 84px; }
+.menu { position: fixed; inset: 0 0 auto 0; z-index: 40; background: rgba(23, 38, 43, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--vidrio-borde); }
+.menu-barra { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1120px; margin: 0 auto; padding: 10px clamp(16px, 4vw, 40px); }
+.menu-logo { font-family: var(--display); font-size: 1.35rem; color: var(--amarillo); text-decoration: none; white-space: nowrap; }
+.menu-lista { display: flex; flex-wrap: nowrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.menu-lista a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 0.88rem; font-weight: 600; color: var(--suave); text-decoration: none; white-space: nowrap; transition: color .2s, background .2s; }
+.menu-lista a:hover { color: var(--papel); background: rgba(239, 226, 198, 0.1); }
+.menu-lista a.activo { color: var(--tinta); background: linear-gradient(180deg, #FBE7A1, #F2B632 60%, #D79A22); }
+.menu-boton { display: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--vidrio-borde); border-radius: 6px; background: var(--vidrio); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.menu-boton span { display: block; width: 20px; height: 2px; background: var(--papel); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.menu-boton[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-boton[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-boton[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 1040px) {
+  .menu-boton { display: flex; }
+  .menu-lista { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px clamp(16px, 4vw, 40px) 18px; background: rgba(23, 38, 43, 0.97); border-bottom: 1px solid var(--vidrio-borde); }
+  .menu-lista.abierto { display: flex; }
+  .menu-lista a { padding: 13px 14px; font-size: 1rem; }
+}
 /* viñeta y grano de película */
 body::before {
   content: "";
@@ -74,7 +96,7 @@ body::after {
   position: relative; z-index: 1;
   width: 100%; max-width: 1120px; margin: 0 auto;
   padding-inline: clamp(16px, 4vw, 40px);
-  padding-bottom: clamp(40px, 6vw, 80px);
+  padding-top: 60px; padding-bottom: clamp(40px, 6vw, 80px);
 }
 
 /* impresión de borde de película */
@@ -370,41 +392,6 @@ h1 {
 .tiempos { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--suave); font-variant-numeric: tabular-nums; }
 .aviso { margin-top: 8px; font-size: 0.88rem; color: var(--amarillo); }
 
-/* notas compartidas */
-(function () {
-  var URL_ = 'https://wznvgxdmgsibcwesjxbn.supabase.co/rest/v1/notas_mama_cool';
-  var KEY = 'sb_publishable_uPQCOeHeCnyEhi3Q-h6vKQ_-0MwHqWq';
-  var CAP = 'Capítulo 1';
-  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
-  var lista = document.getElementById('n-lista'), est = document.getElementById('n-estado');
-  var autor = document.getElementById('n-autor'), texto = document.getElementById('n-texto');
-  try { autor.value = localStorage.getItem('mc-autor') || ''; } catch (e) {}
-  function pintar(filas) {
-    lista.textContent = '';
-    filas.forEach(function (n) {
-      var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
-      b.textContent = n.autor; p.textContent = n.texto;
-      t.textContent = new Date(n.created_at).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
-      li.appendChild(b); li.appendChild(t); li.appendChild(p); lista.appendChild(li);
-    });
-  }
-  function cargar() {
-    fetch(URL_ + '?capitulo=eq.' + encodeURIComponent(CAP) + '&select=autor,texto,created_at&order=created_at.desc&limit=200', { headers: H })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(pintar)
-      .catch(function () { est.textContent = 'No se pudieron cargar las notas.'; });
-  }
-  document.getElementById('f-nota').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var a = autor.value.trim(), t = texto.value.trim();
-    if (!a || !t) return;
-    est.textContent = 'Guardando…';
-    fetch(URL_, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ autor: a, texto: t, capitulo: CAP }) })
-      .then(function (r) { if (!r.ok) throw 0; texto.value = ''; est.textContent = 'Nota guardada.'; try { localStorage.setItem('mc-autor', a); } catch (e) {} cargar(); })
-      .catch(function () { est.textContent = 'No se pudo guardar. Inténtalo de nuevo.'; });
-  });
-  document.getElementById('d-notas-wrap').addEventListener('toggle', function (e) { if (e.target.open) cargar(); });
-})();
-
 /* presupuesto y acuerdo */
 .acciones { display: flex; flex-wrap: wrap; gap: 14px; }
 .boton {
@@ -533,7 +520,25 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 <div class="telon der" aria-hidden="true"></div>
 <canvas id="confeti" aria-hidden="true"></canvas>
 
-<div class="pagina">
+<nav class="menu" id="menu" aria-label="Menú principal">
+  <div class="menu-barra">
+    <a class="menu-logo" href="#inicio">Mamá Cool</a>
+    <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu-lista" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <ul class="menu-lista" id="menu-lista">
+      <li><a href="#universo">Contexto</a></li>
+      <li><a href="#familia">Familia</a></li>
+      <li><a href="#casa">Casa</a></li>
+      <li><a href="#mundo-show">Show</a></li>
+      <li><a href="#gol">Gol</a></li>
+      <li><a href="#capitulos">Capítulos</a></li>
+      <li><a href="#cancion">Canción</a></li>
+      <li><a href="#lenguaje">Lenguaje visual</a></li>
+      <li><a href="#presupuesto">Presupuesto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pagina" id="inicio">
   <header class="portada">
     <span class="chispa" style="--s: 22px; --d: 0s; top: 4%; left: 46%" aria-hidden="true"></span>
     <span class="chispa" style="--s: 14px; --d: -1s; top: 40%; left: 1%" aria-hidden="true"></span>
@@ -795,7 +800,7 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
       </details>
     </section>
 
-    <section class="seccion" aria-label="Presupuesto y acuerdo">
+    <section class="seccion" id="presupuesto" aria-label="Presupuesto y acuerdo">
       <div class="acciones">
         <button class="boton" type="button" id="b-presupuesto" aria-expanded="false" aria-controls="d-presupuesto">Presupuesto</button>
         <button class="boton" type="button" id="b-acuerdo" aria-expanded="false" aria-controls="d-acuerdo">Acuerdo</button>
@@ -824,6 +829,67 @@ img[data-full] { cursor: zoom-in; transition: transform 0.25s ease; will-change:
 </div>
 
 <script>
+/* notas compartidas */
+(function () {
+  var URL_ = 'https://wznvgxdmgsibcwesjxbn.supabase.co/rest/v1/notas_mama_cool';
+  var KEY = 'sb_publishable_uPQCOeHeCnyEhi3Q-h6vKQ_-0MwHqWq';
+  var CAP = 'Capítulo 1';
+  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+  var lista = document.getElementById('n-lista'), est = document.getElementById('n-estado');
+  var autor = document.getElementById('n-autor'), texto = document.getElementById('n-texto');
+  try { autor.value = localStorage.getItem('mc-autor') || ''; } catch (e) {}
+  function pintar(filas) {
+    lista.textContent = '';
+    filas.forEach(function (n) {
+      var li = document.createElement('li'), b = document.createElement('b'), t = document.createElement('time'), p = document.createElement('p');
+      b.textContent = n.autor; p.textContent = n.texto;
+      t.textContent = new Date(n.created_at).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' });
+      li.appendChild(b); li.appendChild(t); li.appendChild(p); lista.appendChild(li);
+    });
+  }
+  function cargar() {
+    fetch(URL_ + '?capitulo=eq.' + encodeURIComponent(CAP) + '&select=autor,texto,created_at&order=created_at.desc&limit=200', { headers: H })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(pintar)
+      .catch(function () { est.textContent = 'No se pudieron cargar las notas.'; });
+  }
+  document.getElementById('f-nota').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = autor.value.trim(), t = texto.value.trim();
+    if (!a || !t) return;
+    est.textContent = 'Guardando…';
+    fetch(URL_, { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify({ autor: a, texto: t, capitulo: CAP }) })
+      .then(function (r) { if (!r.ok) throw 0; texto.value = ''; est.textContent = 'Nota guardada.'; try { localStorage.setItem('mc-autor', a); } catch (e) {} cargar(); })
+      .catch(function () { est.textContent = 'No se pudo guardar. Inténtalo de nuevo.'; });
+  });
+  document.getElementById('d-notas-wrap').addEventListener('toggle', function (e) { if (e.target.open) cargar(); });
+})();
+
+/* menú */
+(function () {
+  var b = document.getElementById('menu-boton'), l = document.getElementById('menu-lista');
+  function cerrar() { l.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Abrir menú'); }
+  b.addEventListener('click', function () {
+    var a = l.classList.toggle('abierto');
+    b.setAttribute('aria-expanded', a ? 'true' : 'false'); b.setAttribute('aria-label', a ? 'Cerrar menú' : 'Abrir menú');
+  });
+  l.addEventListener('click', function (e) { if (e.target.tagName === 'A') cerrar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  var links = {}; l.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('activo'); });
+          var id = e.target.id || (e.target.querySelector('h2') || {}).id;
+          if (links[id]) links[id].classList.add('activo');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section').forEach(function (sec) { io.observe(sec); });
+  }
+})();
+
+
 /* presupuesto y acuerdo */
 (function () {
   var pares = ['presupuesto', 'acuerdo'];
